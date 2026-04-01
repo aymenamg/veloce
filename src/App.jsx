@@ -1,66 +1,77 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Components
-import Navbar from './components/Navbar';
+import ModernMenu from './components/ModernMenu';
 import Hero from './components/Hero';
 import Introduction from './components/Introduction';
 import ResidenceCards from './components/ResidenceCards';
+import Heritage from './components/Heritage';
+import Press from './components/Press';
+import Vision from './components/Vision';
+import FloatingConcierge from './components/FloatingConcierge';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
+import CustomCursor from './components/CustomCursor';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
+  const scrollRef = useRef(null);
+
   useEffect(() => {
-    // Global ScrollTrigger Refresh
-    ScrollTrigger.refresh();
-    
-    // Add custom cursor effect (Premium touch)
-    const cursor = document.createElement('div');
-    cursor.className = 'custom-cursor';
-    document.body.appendChild(cursor);
+    // 1. Initialize Lenis Smooth Scroll
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
 
-    const moveCursor = (e) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.1,
-        ease: 'none'
-      });
-    };
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
 
-    window.addEventListener('mousemove', moveCursor);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      window.removeEventListener('mousemove', moveCursor);
-      document.body.removeChild(cursor);
+      lenis.destroy();
     };
   }, []);
 
   return (
-    <div className="app-container">
-      {/* Custom Cursor Styles */}
-      <style>{`
-        .custom-cursor {
-          position: fixed;
-          width: 20px;
-          height: 20px;
-          background: white;
-          border-radius: 50%;
-          pointer-events: none;
-          mix-blend-mode: difference;
-          z-index: 9999;
-          transform: translate(-50%, -50%);
-        }
-      `}</style>
+    <div className="main-wrapper bg-black selection:bg-white selection:text-black">
+      {/* 2. Custom Interactive Cursor */}
+      <CustomCursor />
+      
+      {/* 3. Global Noise Texture for 'Premium' feel */}
+      <div className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03] mix-blend-overlay noise-overlay"></div>
+      
+      {/* 4. Floating Concierge (WhatsApp) */}
+      <FloatingConcierge />
 
-      <Navbar />
-      <Hero />
-      <Introduction />
-      <ResidenceCards />
-      <ContactForm />
+      {/* 5. The 10k Modernist Menu */}
+      <ModernMenu />
+      
+      <main ref={scrollRef}>
+        <Hero />
+        <Press />
+        <Introduction />
+        <Heritage />
+        <Vision />
+        <ResidenceCards />
+        <ContactForm />
+      </main>
+
       <Footer />
     </div>
   );

@@ -6,23 +6,18 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Introduction = () => {
   const sectionRef = useRef(null);
-  const textRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Reveal text lines on scroll
-      gsap.from('.reveal-text', {
-        y: 100,
+      gsap.from('.reveal-item', {
+        y: 40,
         opacity: 0,
-        duration: 1.2,
         stagger: 0.2,
+        duration: 1.2,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
-          end: 'bottom 20%',
-          scrub: false,
-          toggleActions: 'play none none reverse'
         }
       });
     }, sectionRef);
@@ -30,22 +25,19 @@ const Introduction = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" style={{ backgroundColor: 'var(--color-bg)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '10rem 5%' }}>
-      
-      <div className="container" style={{ maxWidth: '900px' }}>
-        <span className="section-subtitle">The Legacy</span>
-        <h2 className="section-title reveal-text" style={{ fontSize: 'clamp(2rem, 4vw, 4rem)', lineHeight: '1.2' }}>
-          Where Speed Meets <br />
-          <span style={{ color: 'var(--color-accent)', fontStyle: 'italic' }}>Infinite Elegance.</span>
-        </h2>
+    <section ref={sectionRef} id="about" className="bg-black py-32 px-6 md:py-60 selection:bg-white selection:text-black">
+      <div className="container max-w-5xl mx-auto flex flex-col items-center text-center">
+        <span className="reveal-item block text-[var(--fs-xs)] uppercase tracking-[1em] text-white/80 mb-12 font-heading font-bold">The Concept</span>
         
-        <p className="reveal-text" style={{ fontSize: '1.1rem', color: 'var(--color-subtext)', lineHeight: '1.8', marginTop: '3rem', maxWidth: '700px', margin: '3rem auto' }}>
-          VELOCE is an architectural masterpiece designed for those who live life at a different tempo. 
-          A fusion of automotive fluidity and structural grandeur, rising in the heart of Dubai.
-        </p>
+        <h2 className="reveal-item text-[var(--fs-md)] md:text-[var(--fs-lg)] font-heading leading-tight uppercase tracking-tighter text-white mb-16">
+          A residential experiment <br /> in <span className="italic font-light">pure velocity.</span>
+        </h2>
 
-        <div className="reveal-text" style={{ marginTop: '4rem' }}>
-          <div style={{ width: '1px', height: '100px', background: 'var(--color-border)', margin: '0 auto' }}></div>
+        <div className="reveal-item max-w-3xl border-l-2 border-white pl-12 text-left">
+          <p className="text-[var(--fs-base)] md:text-[var(--fs-md)] font-body text-white/90 leading-snug font-bold">
+            VELOCE is not a building. It's a high-performance living environment where architectural form is dictated by the principles of aerodynamics and mechanical presence. 
+          </p>
+          <div className="mt-12 w-24 h-[1px] bg-white"></div>
         </div>
       </div>
     </section>

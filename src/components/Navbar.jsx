@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,24 +12,40 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'glass-morphism py-4' : 'py-8'}`} 
-         style={{ paddingRight: '5%', paddingLeft: '5%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-      
-      <div className="logo" style={{ fontSize: '1.5rem', fontWeight: '800', letterSpacing: '0.2em' }}>
-        VELOCE<span style={{ color: 'var(--color-accent)' }}>.</span>
-      </div>
+    <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-700 px-6 py-8">
+      <div className={`container max-w-7xl mx-auto flex items-center justify-between transition-all duration-500 ${isScrolled ? 'bg-black/60 backdrop-blur-xl py-4 px-10 rounded-none border border-white/10' : 'py-0'}`}>
+        
+        {/* Logo */}
+        <div className="flex items-center gap-2">
+            <span className="text-[var(--fs-md)] font-heading tracking-tighter text-white uppercase font-bold">VELOCE<span className="text-white/20">.</span></span>
+        </div>
 
-      {/* Desktop Menu */}
-      <div className="nav-links" style={{ display: 'flex', gap: '3rem', alignItems: 'center' }}>
-        <a href="#about" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Heritage</a>
-        <a href="#residences" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Residences</a>
-        <a href="#amenities" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Lifestyle</a>
-        <button className="btn-primary" style={{ padding: '0.6rem 1.5rem' }}>Reserve Now</button>
-      </div>
+        {/* Links (Fluid) */}
+        <div className="hidden md:flex items-center gap-16">
+          {['Heritage', 'Residences', 'Lifestyle'].map((item, i) => (
+            <a 
+              key={i} 
+              href={`#${item.toLowerCase()}`} 
+              className="text-[var(--fs-xs)] uppercase tracking-[0.4em] text-white/60 hover:text-white transition-colors"
+            >
+              {item}
+            </a>
+          ))}
+          
+          <button 
+            className="border border-white/20 px-8 py-3 text-[var(--fs-xs)] uppercase tracking-[0.4em] text-white hover:bg-white hover:text-black transition-all duration-500 rounded-none font-heading"
+            onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
+          >
+            Inquire
+          </button>
+        </div>
 
-      {/* Mobile Menu Icon (Placeholder) */}
-      <div className="mobile-toggle" style={{ display: 'none' }}>
-        {isMenuOpen ? <X /> : <Menu />}
+        {/* Mobile Toggle Placeholder */}
+        <div className="md:hidden">
+            <div className="w-8 h-[1px] bg-white mb-2"></div>
+            <div className="w-8 h-[1px] bg-white"></div>
+        </div>
+
       </div>
     </nav>
   );
